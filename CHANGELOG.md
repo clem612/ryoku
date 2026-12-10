@@ -198,6 +198,9 @@ for finer detail.
 - The signed pacman repository imports the same official package without
   rebuilding it. An hourly catch-up and a post-publication refresh keep both
   mutable channels current without changing frozen distro snapshots.
+- Settings pages built on the Lithic `Disclosure` component render again on
+  Qt 6.11; the component no longer assigns `Accessible.expanded`, a property
+  that only exists in Qt 6.12.
 
 ### Added
 - **A resource gate for the base desktop.** `bin/ryoku-dev-perf-baseline

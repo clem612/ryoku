@@ -20,7 +20,17 @@ T.Control {
 
     Accessible.role: Accessible.Grouping
     Accessible.name: accessibleName
-    Accessible.expanded: open
+    // Accessible.expanded arrived in Qt 6.12. On an older Qt the property does not exist and
+    // assigning it makes the whole component unavailable, taking every page built on it with
+    // it, so the state is mirrored only where the property is there.
+    Component.onCompleted: root._syncExpanded()
+    onOpenChanged: root._syncExpanded()
+
+    function _syncExpanded() {
+        var accessible = root.Accessible;
+        if (accessible.expanded !== undefined)
+            accessible.expanded = root.open;
+    }
 
     contentItem: Item {
         implicitWidth: trigger.implicitWidth
