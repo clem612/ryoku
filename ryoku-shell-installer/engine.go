@@ -3431,7 +3431,7 @@ func stepVerify(e *engine) error {
 		check(voidKeysAreTrusted(e), i18n.T("Ryoku XBPS signing key trusted"))
 		check(e.d().installedPkg("ryoku-keyring"), i18n.T("ryoku-keyring installed through XBPS"))
 		check(e.d().installedPkg("ryoku-desktop"), i18n.T("ryoku-desktop installed through XBPS"))
-		check(e.d().installedPkg("ryoku-desktop-niri"), i18n.T("ryoku-desktop-niri installed through XBPS"))
+	check(e.d().installedPkg("ryoku-desktop-"+e.p.compositor), i18n.Tf("ryoku-desktop-%s installed through XBPS", e.p.compositor))
 		check(has("ryoku"), i18n.T("ryoku CLI on PATH"))
 		st, err := os.Stat("/usr/share/ryoku/config")
 		check(err == nil && st.IsDir(), i18n.T("base config tree at /usr/share/ryoku/config"))

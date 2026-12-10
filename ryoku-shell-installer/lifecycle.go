@@ -193,7 +193,7 @@ func runUninstall(yes, dry bool) int {
 	packages := append([]string{}, ryokuPkgs...)
 	switch activeDistro.id {
 	case "void":
-		packages = append(packages, "ryoku-desktop-niri")
+    packages = append(packages, "ryoku-desktop-niri", "ryoku-desktop-umbriel")
 	case "fedora":
 		packages = append([]string{}, fedoraRyokuPkgs...)
 	}

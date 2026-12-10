@@ -391,15 +391,16 @@ func TestFedoraCompositorsComeFromEditionTable(t *testing.T) {
 		"dolphin\tdolphin\toptional\tFedora package.\n" +
 		"thunar\tthunar\toptional\tFedora package.\n" +
 		"ryoku-desktop-hyprland\tryoku-desktop-hyprland\thyprland\tRyoku-owned RPM.\n" +
-		"ryoku-desktop-niri\tryoku-desktop-niri\tdesktop\tRyoku-owned RPM.\n")
+		"ryoku-desktop-niri\tryoku-desktop-niri\tdesktop\tRyoku-owned RPM.\n" +
+		"ryoku-desktop-umbriel\tryoku-desktop-umbriel\tumbriel\tRyoku-owned RPM.\n")
 	plan, err := parseEditionCompositors(table)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(plan.choices.AvailableIDs(installerplan.Compositor), ","); got != "hyprland,niri" {
-		t.Fatalf("Fedora compositors = %q, want hyprland,niri", got)
+	if got := strings.Join(plan.choices.AvailableIDs(installerplan.Compositor), ","); got != "hyprland,niri,umbriel" {
+		t.Fatalf("Fedora compositors = %q, want hyprland,niri,umbriel", got)
 	}
-	// None installs nothing, so no edition table can withhold it.
+    // None installs nothing, so no edition table can withhold it.
 	if got := strings.Join(plan.choices.AvailableIDs(installerplan.Browser), ","); got != "firefox,chromium,none" {
 		t.Fatalf("Fedora browsers = %q, want firefox,chromium", got)
 	}
