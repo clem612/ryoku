@@ -9,7 +9,7 @@ version=0.2.8
 revision=1
 archs="x86_64"
 create_wrksrc=yes
-build_style=none
+build_style=fetch
 skip_extraction="LICENSE"
 depends="glibc libgcc"
 short_desc="Light headless browser with its own engine that Ryoku Oni drives over stdio"
@@ -25,6 +25,7 @@ provides="obscura-${version}_${revision}"
 conflicts="obscura>=0"
 
 do_install() {
+	bsdtar -xf obscura-x86_64-linux.tar.gz obscura obscura-worker
 	vbin obscura
 	vbin obscura-worker
 	vlicense "${XBPS_SRCDISTDIR}/${pkgname}-${version}/LICENSE"

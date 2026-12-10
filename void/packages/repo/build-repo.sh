@@ -7,7 +7,7 @@ SRCPKGS=$ROOT/void/packages/srcpkgs
 WORK=${RYOKU_XBPS_WORK:-${TMPDIR:-/tmp}/ryoku-xbps-$UID}
 OUT=${RYOKU_XBPS_OUT:-$SCRIPT_DIR/out}
 ARCH=${RYOKU_XBPS_ARCH:-x86_64}
-VOID_PACKAGES_REF=${RYOKU_VOID_PACKAGES_REF:-ce164576af9d043d84bc0dd83e1b9ab0812b8d13}
+VOID_PACKAGES_REF=${RYOKU_VOID_PACKAGES_REF:-9453c965f678ebde841a8a783f5915169a02a000}
 VOID_PACKAGES_URL=${RYOKU_VOID_PACKAGES_URL:-https://github.com/void-linux/void-packages.git}
 KEY=${RYOKU_XBPS_KEY:-}
 KEYRING_DIR=${RYOKU_XBPS_KEYRING_DIR:-}
@@ -283,6 +283,10 @@ stamp_standalone_release \
 	printf '%s\n' 'XBPS_PRESERVE_PKGS=yes'
 	printf '%s\n' 'XBPS_CCACHE=yes'
 	printf 'XBPS_HOSTDIR=%q\n' "$HOSTDIR"
+	# chroot_init builds the chroot's /etc/xbps/xbps-src.conf from this file, and
+	# the chroot regenerates its repository config from it, so carry the mirror
+	# in here or the masterdir falls back to the default mirror.
+	[[ -z ${XBPS_MIRROR:-} ]] || printf 'XBPS_MIRROR=%q\n' "$XBPS_MIRROR"
 	printf 'export RYOKU_RELEASE=%q\n' "$RYOKU_RELEASE"
 	printf 'export RYOKU_CHANNEL=%q\n' "$RYOKU_CHANNEL"
 	printf 'export RYOKU_NAME=%q\n' "$RYOKU_NAME"

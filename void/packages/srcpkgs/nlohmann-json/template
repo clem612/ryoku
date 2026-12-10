@@ -1,0 +1,31 @@
+# Template file for 'nlohmann-json'
+pkgname=nlohmann-json
+version=3.12.0
+revision=1
+noarch=yes
+short_desc="JSON for Modern C++"
+maintainer="Ryoku <releases@ryoku.dev>"
+license="MIT"
+homepage="https://github.com/nlohmann/json"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187
+wrksrc="json-${version}"
+
+# Header-only, so nothing compiles. Void has no package for it, and the
+# umbriel and xdg-desktop-portal-umbriel builds find the tree through
+# nlohmann_json.pc, which mirrors the file Arch's package installs.
+do_install() {
+	vmkdir usr/include
+	vcopy include/nlohmann usr/include
+	vmkdir usr/share/pkgconfig
+	{
+		printf 'prefix=/usr\n'
+		printf 'includedir=${prefix}/include\n'
+		printf '\n'
+		printf 'Name: nlohmann_json\n'
+		printf 'Description: JSON for Modern C++\n'
+		printf 'Version: %s\n' "$version"
+		printf 'Cflags: -I${includedir}\n'
+	} > "${DESTDIR}/usr/share/pkgconfig/nlohmann_json.pc"
+	vlicense LICENSE.MIT MIT
+}

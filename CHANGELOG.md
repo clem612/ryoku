@@ -14,6 +14,10 @@ for finer detail.
   `ryostore-portable`, `ryostore-nix`, `ryostore-content`), the store source
   now comes from the `Ryoku-dev/ryostore-app` repository, and the old
   `ryomarket` binaries are removed.
+- The Void package recipes now fetch the prebuilt binaries for Obscura and
+  the agent adapters, add the `nlohmann-json` header-only package that the
+  newer dependency set needs, and carry the mirror into the chroot build
+  config.
 
 ### Added
 - The Game Bar's Discord voice widget can stack the people in a call in one
