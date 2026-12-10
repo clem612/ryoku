@@ -115,6 +115,8 @@ conf_files="
  /etc/sudoers.d/ryoku-service-health"
 # 60-ryoku-i2c.rules hands /dev/i2c-* to this group for DDC brightness.
 system_groups="i2c"
+# Ryostore content scripts carry their own python shebangs (one is a venv launcher).
+python_version=ignore
 
 _do_payload() {
 	local release_env="$FILESDIR/ryoku-release.env"

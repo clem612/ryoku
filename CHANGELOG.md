@@ -10,6 +10,10 @@ for finer detail.
   controls and charts take the style and colours chosen in Settings > Appearance
   > Style, follow a change live without a restart, and no longer keep a corner
   rounding of their own.
+- Ryostore's programs are renamed to the `ryostore-*` set (`ryostore-app`,
+  `ryostore-portable`, `ryostore-nix`, `ryostore-content`), the store source
+  now comes from the `Ryoku-dev/ryostore-app` repository, and the old
+  `ryomarket` binaries are removed.
 
 ### Added
 - The Game Bar's Discord voice widget can stack the people in a call in one
